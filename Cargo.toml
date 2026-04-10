@@ -1,0 +1,63 @@
+[package]
+name = "httpie"
+version = "0.1.0"
+edition = "2024"
+authors = ["Your Name <your.email@example.com>"]
+description = "A user-friendly HTTP client written in Rust, inspired by HTTPie"
+license = "MIT"
+
+[dependencies]
+# CLI
+clap = { version = "4", features = ["derive", "env", "wrap_help"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# HTTP client
+reqwest = { version = "0.12", features = ["json", "multipart", "stream", "rustls-tls"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Syntax highlighting
+syntect = "5"
+
+# Terminal colors and formatting
+colored = "2"
+indicatif = "0.17"
+
+# Interactive prompts
+dialoguer = "0.11"
+
+# URL parsing
+url = "2"
+
+# Error handling
+anyhow = "1"
+thiserror = "1"
+
+# Configuration directories
+dirs = "5"
+
+# Time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Cookie store for sessions
+cookie_store = "0.21"
+
+# Base64 for auth
+base64 = "0.22"
+
+# Mime type detection
+mime_guess = "2"
+
+# URL encoding
+serde_urlencoded = "0.7"
+
+# Futures for streaming
+futures-util = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = true
